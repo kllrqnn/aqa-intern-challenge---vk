@@ -25,10 +25,12 @@ test.describe('Uchi.ru widget ', () => {
 
     const articles = await widgetPage.getPopularArticles();
 
-    await articles[0].click();
+    // await articles[0].click();
+    await articles.nth(0).click();
 
     await widgetPage.clickWriteToUs();
 
-    expect(await widgetPage.getTitle()).toEqual('Связь с поддержкой');
+    // expect(await widgetPage.getTitle()).toEqual('Связь с поддержкой');
+    await expect(page.locator(WidgetPage.selector.HEADER_TEXT)).toHaveText('Связь с поддержкой');
   });
 });
